@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নাম্বার ও জিমেইল ম্যানেজমেন্ট</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo-header {
+            width: 150px;
+            border-radius: 20px; 
+            border: 2px solid #6a11cb;
+            transition: all 0.3s ease;
+        }
+
+        .logo-header:hover {
+            border-color: #6a11cb;
+            box-shadow: -1px -1px 41px -1px rgba(106,17,203,0.46);
+            transform: translateY(-5px);
+        }
+        
+        h1 {
+            color: #2575fc;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .upload-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .upload-box {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-box:hover {
+            border-color: #6a11cb;
+            box-shadow: -1px -1px 41px -1px rgba(106,17,203,0.56);
+            transform: translateY(-5px);
+        }
+        
+        .upload-box h2 {
+            color: #6a11cb;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .file-upload {
+            margin-bottom: 20px;
+        }
+        
+        .file-upload-label {
+            display: block;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px dashed #ccc;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload-label:hover {
+            border-color: #6a11cb;
+            background: #eef4ff;
+        }
+        
+        .file-upload-label i {
+            font-size: 24px;
+            color: #6a11cb;
+            margin-bottom: 10px;
+        }
+        
+        .paste-area {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            resize: none;
+            margin-bottom: 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .paste-area:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #f5a623, #f27121);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, #0ba360, #3cba92);
+        }
+        
+        .cut-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .cut-box {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        
+        .cut-box h2 {
+            color: #6a11cb;
+            margin-bottom: 20px;
+        }
+        
+        .result {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .result-value {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2575fc;
+            word-break: break-all;
+            text-align: center;
+        }
+        
+        .count-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .count-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+        
+        .count-box h3 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .count-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2575fc;
+        }
+        
+        .instructions {
+            background: #eef4ff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        
+        .instructions h2 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .success {
+            background: #e6f7ee;
+            color: #0c8f4e;
+        }
+        
+        .error {
+            background: #fee;
+            color: #e74c3c;
+        }
+        
+        .copy-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #0c8f4e;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+        
+        .copy-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .verification-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .verification-section h2 {
+            color: #6a11cb;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .verification-codes {
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .code-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .code-item:last-child {
+            border-bottom: none;
+        }
+        
+        .login-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+        
+        /* Gmail Messages Styles */
+        .messages-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 15px;
+            background: #f9f9f9;
+        }
+        
+        .message-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .message-item:last-child {
+            border-bottom: none;
+        }
+        
+        .message-sender {
+            font-weight: bold;
+            color: #2575fc;
+        }
+        
+        .message-subject {
+            flex-grow: 1;
+            margin-left: 10px;
+            color: #333;
+        }
+        
+        .message-date {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .refresh-btn {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #0ba360;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .verification-code-input {
+            display: flex;
+            margin-top: 15px;
+            gap: 10px;
+        }
+        
+        .verification-code-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .upload-section, .cut-section, .count-section, .login-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="copy-notification" id="copyNotification">কপি হয়েছে!</div>
+    
+    <div class="container">
+        <header>
+            <a href="https://t.me/tanjiltgbuyer1" target="_blank"><img src="logo.jpg" alt="" class="logo-header"></a>
+            <h1 style="margin-top: 1rem;">নাম্বার ও জিমেইল ম্যানেজমেন্ট সিস্টেম</h1>
+            <p class="description">নাম্বার এবং জিমেইল আপলোড করুন, কাট আউট ও কপি করুন সহজেই</p>
+        </header>
+        
+        <div class="upload-section">
+            <div class="upload-box">
+                <h2>নাম্বার আপলোড</h2>
+                <div class="file-upload">
+                    <label for="numberFile" class="file-upload-label">
+                        <div>📁 ফাইল নির্বাচন করুন</div>
+                        <input type="file" id="numberFile" accept=".txt,.csv" style="display: none;">
+                    </label>
+                </div>
+                <p style="text-align: center; margin: 10px 0;">অথবা</p>
+                <textarea class="paste-area" id="numberPaste" placeholder="নাম্বারগুলো এখানে পেস্ট করুন... প্রতিটি নাম্বার নতুন লাইনে"></textarea>
+                <button class="btn" id="uploadNumbers">নাম্বার আপলোড করুন</button>
+                <button class="btn btn-danger" id="clearNumbers">নাম্বার ক্লিয়ার করুন</button>
+                <div id="numberStatus" class="status"></div>
+            </div>
+            
+            <div class="upload-box">
+                <h2>জিমেইল আপলোড</h2>
+                <div class="file-upload">
+                    <label for="emailFile" class="file-upload-label">
+                        <div>📁 ফাইল নির্বাচন করুন</div>
+                        <input type="file" id="emailFile" accept=".txt,.csv" style="display: none;">
+                    </label>
+                </div>
+                <p style="text-align: center; margin: 10px 0;">অথবা</p>
+                <textarea class="paste-area" id="emailPaste" placeholder="জিমেইলগুলো এখানে পেস্ট করুন... প্রতিটি জিমেইল নতুন লাইনে"></textarea>
+                <button class="btn" id="uploadEmails">জিমেইল আপলোড করুন</button>
+                <button class="btn btn-danger" id="clearEmails">জিমেইল ক্লিয়ার করুন</button>
+                <div id="emailStatus" class="status"></div>
+            </div>
+        </div>
+        
+        <div class="count-section">
+            <div class="count-box">
+                <h3>বর্তমান নাম্বার</h3>
+                <div class="count-value" id="numbersCount">0</div>
+            </div>
+            
+            <div class="count-box">
+                <h3>বর্তমান জিমেইল</h3>
+                <div class="count-value" id="emailsCount">0</div>
+            </div>
+        </div>
+        
+        <div class="cut-section">
+            <div class="cut-box">
+                <h2>নাম্বার</h2>
+                <button class="btn btn-secondary" id="cutNumberBtn">নাম্বার কপি করুন</button>
+                <div class="result">
+                    <div id="cutNumberResult" class="result-value">কোন নাম্বার কাটা হয়নি</div>
+                </div>
+            </div>
+            
+            <div class="cut-box">
+                <h2>জিমেইল</h2>
+                <button class="btn btn-secondary" id="cutEmailBtn">জিমেইল কপি করুন</button>
+                <div class="result">
+                    <div id="cutEmailResult" class="result-value">কোন জিমেইল কাটা হয়নি</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- <div class="verification-section">
+            <h2>জিমেইল ভেরিফিকেশন সিস্টেম</h2>
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="gmailEmail">জিমেইল এড্রেস</label>
+                    <input type="email" id="gmailEmail" class="form-control" placeholder="আপনার জিমেইল দিন">
+                </div>
+                <div class="form-group">
+                    <label for="gmailPassword">পাসওয়ার্ড</label>
+                    <input type="password" id="gmailPassword" class="form-control" placeholder="আপনার পাসওয়ার্ড দিন">
+                </div>
+            </div>
+            
+            <div id="verificationCodeContainer" style="display: none;">
+                <div class="form-group">
+                    <label for="verificationCode">ভেরিফিকেশন কোড</label>
+                    <input type="text" id="verificationCode" class="form-control" placeholder="জিমেইলে প্রাপ্ত 6-সংখ্যার কোড দিন">
+                </div>
+                <button class="btn btn-success" id="verifyCodeBtn">ভেরিফিকেশন কোড যাচাই করুন</button>
+            </div>
+            
+            <button class="btn btn-success" id="loginGmail">জিমেইল লগইন করুন</button>
+            <div id="loginStatus" class="status"></div>
+            
+            <div id="gmailAccessArea" style="display: none;">
+                <h3 style="margin-top: 20px;">জিমেইল এক্সেস</h3>
+                <div class="messages-container" id="gmailMessages">
+                    জিমেইল মেসেজগুলি এখানে দেখানো হবে
+                </div>
+                <button class="refresh-btn" id="refreshMessages">মেসেজ রিফ্রেশ করুন</button>
+            </div>
+        </div> -->
+        
+        <div class="instructions" style="float: right; border: dashed 2px #6a11cb;">
+            <h2>WEBSITE OWNER</h2>
+            <ol> 
+                <i class="fa-brands fa-telegram fa-beat-fade" style="color: #74C0FC; font-size: 3.5rem; padding: 1rem; align-content: center;"></i>
+                <a href="https://t.me/tanjiltgbuyer1" style="text-decoration: none;" target="_blank"><li style="font-weight: bold; font-size: 20px; font-variant: small-caps; color: #2575fc; list-style: none;">Tanjil TG Buyer</li></a> 
+            </ol>
+        </div>
+        <div class="instructions">
+            <h2>ব্যবহার বিধি</h2>
+            <ol>
+                <li>নাম্বার বা জিমেইল আপলোড করতে পারেন ফাইল আপলোড করে অথবা টেক্সট পেস্ট করে</li>
+                <li>ফাইলটি TXT বা CSV ফরমেটে, যেখানে প্রতিটি লাইনে একটি করে নাম্বার বা জিমেইল থাকবে</li>
+                <li>আপলোড, কপি বাটন ক্লিক করে একটি করে নাম্বার বা জিমেইল নিতে পারবেন</li>
+                <li>কপি করা আইটেমটি উপরে দেখানো হবে এবং সিস্টেম থেকে সরিয়ে দেওয়া হবে</li>
+                <li>জিমেইল ভেরিফিকেশন সিস্টেম ব্যবহার করে আপনার জিমেইলে প্রাপ্ত কোডগুলো দেখতে পারবেন</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize arrays
+            let numbers = JSON.parse(localStorage.getItem('numbers')) || [];
+            let emails = JSON.parse(localStorage.getItem('emails')) || [];
+            
+            // Get DOM elements
+            const numberFile = document.getElementById('numberFile');
+            const emailFile = document.getElementById('emailFile');
+            const numberPaste = document.getElementById('numberPaste');
+            const emailPaste = document.getElementById('emailPaste');
+            const uploadNumbersBtn = document.getElementById('uploadNumbers');
+            const uploadEmailsBtn = document.getElementById('uploadEmails');
+            const cutNumberBtn = document.getElementById('cutNumberBtn');
+            const cutEmailBtn = document.getElementById('cutEmailBtn');
+            const numbersCount = document.getElementById('numbersCount');
+            const emailsCount = document.getElementById('emailsCount');
+            const cutNumberResult = document.getElementById('cutNumberResult');
+            const cutEmailResult = document.getElementById('cutEmailResult');
+            const numberStatus = document.getElementById('numberStatus');
+            const emailStatus = document.getElementById('emailStatus');
+            const copyNotification = document.getElementById('copyNotification');
+            const clearNumbersBtn = document.getElementById('clearNumbers');
+            const clearEmailsBtn = document.getElementById('clearEmails');
+            const loginGmailBtn = document.getElementById('loginGmail');
+            const gmailEmail = document.getElementById('gmailEmail');
+            const gmailPassword = document.getElementById('gmailPassword');
+            const loginStatus = document.getElementById('loginStatus');
+            const verificationCodeContainer = document.getElementById('verificationCodeContainer');
+            const verificationCode = document.getElementById('verificationCode');
+            const verifyCodeBtn = document.getElementById('verifyCodeBtn');
+            const gmailAccessArea = document.getElementById('gmailAccessArea');
+            const gmailMessages = document.getElementById('gmailMessages');
+            const refreshMessagesBtn = document.getElementById('refreshMessages');
+            
+            // Update counts display
+            function updateCounts() {
+                numbersCount.textContent = numbers.length;
+                emailsCount.textContent = emails.length;
+                
+                // Save to localStorage
+                localStorage.setItem('numbers', JSON.stringify(numbers));
+                localStorage.setItem('emails', JSON.stringify(emails));
+            }
+            
+            // Function to show copy notification
+            function showCopyNotification() {
+                copyNotification.classList.add('show');
+                setTimeout(() => {
+                    copyNotification.classList.remove('show');
+                }, 2000);
+            }
+            
+            // Function to copy text to clipboard
+            function copyToClipboard(text) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopyNotification();
+                }).catch(err => {
+                    console.error('কপি করতে সমস্যা হয়েছে: ', err);
+                });
+            }
+            
+            // Handle number file upload
+            numberFile.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    numberPaste.value = e.target.result;
+                };
+                reader.readAsText(file);
+            });
+            
+            // Handle email file upload
+            emailFile.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    emailPaste.value = e.target.result;
+                };
+                reader.readAsText(file);
+            });
+            
+            // Upload numbers
+            uploadNumbersBtn.addEventListener('click', function() {
+                const content = numberPaste.value.trim();
+                if (!content) {
+                    numberStatus.textContent = 'দয়া করে কিছু নাম্বার পেস্ট করুন বা ফাইল আপলোড করুন';
+                    numberStatus.className = 'status error';
+                    return;
+                }
+                
+                const newNumbers = content.split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0);
+                
+                // Append new numbers to existing array
+                numbers = [...numbers, ...newNumbers];
+                
+                numberStatus.textContent = `সফলভাবে ${newNumbers.length}টি নাম্বার আপলোড হয়েছে, মোট: ${numbers.length}`;
+                numberStatus.className = 'status success';
+                numberPaste.value = '';
+                numberFile.value = '';
+                updateCounts();
+            });
+            
+            // Upload emails
+            uploadEmailsBtn.addEventListener('click', function() {
+                const content = emailPaste.value.trim();
+                if (!content) {
+                    emailStatus.textContent = 'দয়া করে কিছু জিমেইল পেস্ট করুন বা ফাইল আপলোড করুন';
+                    emailStatus.className = 'status error';
+                    return;
+                }
+                
+                const newEmails = content.split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0);
+                
+                // Append new emails to existing array
+                emails = [...emails, ...newEmails];
+                
+                emailStatus.textContent = `সফলভাবে ${newEmails.length}টি জিমেইল আপলোড হয়েছে, মোট: ${emails.length}`;
+                emailStatus.className = 'status success';
+                emailPaste.value = '';
+                emailFile.value = '';
+                updateCounts();
+            });
+            
+            // Clear numbers
+            clearNumbersBtn.addEventListener('click', function() {
+                numbers = [];
+                numberStatus.textContent = 'সমস্ত নাম্বার সাফ করা হয়েছে';
+                numberStatus.className = 'status success';
+                updateCounts();
+            });
+            
+            // Clear emails
+            clearEmailsBtn.addEventListener('click', function() {
+                emails = [];
+                emailStatus.textContent = 'সমস্ত জিমেইল সাফ করা হয়েছে';
+                emailStatus.className = 'status success';
+                updateCounts();
+            });
+            
+            // Cut and copy number
+            cutNumberBtn.addEventListener('click', function() {
+                if (numbers.length === 0) {
+                    cutNumberResult.textContent = 'কোন নাম্বার নেই';
+                    return;
+                }
+                
+                const cutNumber = numbers.shift();
+                cutNumberResult.textContent = cutNumber;
+                updateCounts();
+                
+                // Copy to clipboard
+                copyToClipboard(cutNumber);
+                
+                numberStatus.textContent = `একটি নাম্বার কাট ও কপি করা হয়েছে, বাকি: ${numbers.length}`;
+                numberStatus.className = 'status success';
+            });
+            
+            // Cut and copy email
+            cutEmailBtn.addEventListener('click', function() {
+                if (emails.length === 0) {
+                    cutEmailResult.textContent = 'কোন জিমেইল নেই';
+                    return;
+                }
+                
+                const cutEmail = emails.shift();
+                cutEmailResult.textContent = cutEmail;
+                updateCounts();
+                
+                // Copy to clipboard
+                copyToClipboard(cutEmail);
+                
+                emailStatus.textContent = `একটি জিমেইল কাট ও কপি করা হয়েছে, বাকি: ${emails.length}`;
+                emailStatus.className = 'status success';
+            });
+            
+            // Gmail login and verification system
+            let verificationRequired = false;
+            
+            loginGmailBtn.addEventListener('click', function() {
+                const email = gmailEmail.value.trim();
+                const password = gmailPassword.value.trim();
+                
+                if (!email || !password) {
+                    loginStatus.textContent = 'দয়া করে জিমেইল এবং পাসওয়ার্ড প্রদান করুন';
+                    loginStatus.className = 'status error';
+                    return;
+                }
+                
+                // Simulate login process
+                loginStatus.textContent = 'লগইন করা হচ্ছে...';
+                loginStatus.className = 'status';
+                
+                setTimeout(() => {
+                    // Simulate 2-factor authentication requirement
+                    loginStatus.textContent = '2-ফ্যাক্টর অথেন্টিকেশন প্রয়োজন। আপনার জিমেইলে একটি ভেরিফিকেশন কোড পাঠানো হয়েছে।';
+                    loginStatus.className = 'status error';
+                    
+                    // Show verification code input
+                    verificationCodeContainer.style.display = 'block';
+                    verificationRequired = true;
+                    
+                    // Change login button text
+                    loginGmailBtn.textContent = 'পুনরায় লগইন চেষ্টা করুন';
+                }, 2000);
+            });
+            
+            // Verify code button
+            verifyCodeBtn.addEventListener('click', function() {
+                const code = verificationCode.value.trim();
+                
+                if (!code) {
+                    loginStatus.textContent = 'দয়া করে ভেরিফিকেশন কোড দিন';
+                    loginStatus.className = 'status error';
+                    return;
+                }
+                
+                // Simulate code verification
+                loginStatus.textContent = 'ভেরিফিকেশন কোড যাচাই করা হচ্ছে...';
+                loginStatus.className = 'status';
+                
+                setTimeout(() => {
+                    // Simulate successful verification
+                    loginStatus.textContent = 'সফলভাবে লগইন হয়েছে! জিমেইল এক্সেস প্রদান করা হচ্ছে...';
+                    loginStatus.className = 'status success';
+                    
+                    // Hide verification container and show Gmail access
+                    verificationCodeContainer.style.display = 'none';
+                    gmailAccessArea.style.display = 'block';
+                    
+                    // Load Gmail messages
+                    loadGmailMessages();
+                }, 2000);
+            });
+            
+            // Load Gmail messages (simulated)
+            function loadGmailMessages() {
+                gmailMessages.innerHTML = '<div class="message-item"><div>ইমেইল লোড হচ্ছে...</div></div>';
+                
+                setTimeout(() => {
+                    // Simulated email data
+                    const simulatedMessages = [
+                        { sender: 'Google', subject: 'আপনার ভেরিফিকেশন কোড: G-123456', date: '2 minutes ago' },
+                        { sender: 'Facebook', subject: 'লগইন কোড: 789012', date: '15 minutes ago' },
+                        { sender: 'Amazon', subject: 'আপনার OTP: 345678', date: '1 hour ago' },
+                        { sender: 'Twitter', subject: 'ভেরিফিকেশন কোড: 901234', date: '3 hours ago' },
+                        { sender: 'Google', subject: 'সিকিউরিটি Alert: নতুন ডিভাইস থেকে লগইন', date: '1 day ago' },
+                        { sender: 'YouTube', subject: 'আপনার অ্যাকাউন্টে নতুন লগইন', date: '2 days ago' },
+                        { sender: 'WhatsApp', subject: 'ভেরিফিকেশন কোড: 567890', date: '3 days ago' }
+                    ];
+                    
+                    // Display messages
+                    gmailMessages.innerHTML = '';
+                    simulatedMessages.forEach(msg => {
+                        const messageElement = document.createElement('div');
+                        messageElement.className = 'message-item';
+                        messageElement.innerHTML = `
+                            <div class="message-sender">${msg.sender}</div>
+                            <div class="message-subject">${msg.subject}</div>
+                            <div class="message-date">${msg.date}</div>
+                        `;
+                        gmailMessages.appendChild(messageElement);
+                    });
+                }, 1500);
+            }
+            
+            // Refresh messages button
+            refreshMessagesBtn.addEventListener('click', loadGmailMessages);
+            
+            // Initialize counts
+            updateCounts();
+        });
+    </script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
